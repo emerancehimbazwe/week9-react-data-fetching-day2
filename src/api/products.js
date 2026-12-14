@@ -23,7 +23,10 @@ export async function fetchCategories({ signal } = {}) {
 }
 
 // 4. Fetch products by category
-export async function fetchProductsByCategory(category, { limit = 12, skip = 0, signal } = {}) {
+export async function fetchProductsByCategory(
+  category,
+  { limit = 12, skip = 0, signal } = {}
+) {
   const { data } = await api.get(
     `/products/category/${encodeURIComponent(category)}`,
     { params: { limit, skip }, signal }
@@ -32,7 +35,10 @@ export async function fetchProductsByCategory(category, { limit = 12, skip = 0, 
 }
 
 // 5. Search products
-export async function searchProducts(query, { limit = 12, skip = 0, signal } = {}) {
+export async function searchProducts(
+  query,
+  { limit = 12, skip = 0, signal } = {}
+) {
   const { data } = await api.get("/products/search", {
     params: { q: query, limit, skip },
     signal,
