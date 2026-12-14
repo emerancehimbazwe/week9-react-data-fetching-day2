@@ -1,5 +1,5 @@
 
-import { useEffect, useState, lazy, Suspense } from "react"
+import { useEffect, useState } from "react"
 import axios from "axios"
 import {
   fetchProducts,
@@ -14,11 +14,8 @@ import ErrorState from "./components/ErrorState"
 import ReviewsWidget from "./components/ReviewsWidget"
 import ReviewsErrorBoundary from "./components/ReviewsErrorBoundary"
 import EmptyStatesGallery from "./components/empty-states/EmptyStatesGallery"
-import ChartSkeleton from "./components/ChartSkeleton"
 import useDelayedFlag from "./hooks/useDelayedFlag"
 import useOnlineStatus from "./hooks/useOnlineStatus"
-
-const SalesChart = lazy(() => import("./components/SalesChart.jsx"))
 
 function App() {
   const getUrlValue = (name, fallback) =>
@@ -363,10 +360,6 @@ function App() {
           )}
         </>
       )}
-
-      <Suspense fallback={<ChartSkeleton />}>
-        <SalesChart />
-      </Suspense>
 
       <EmptyStatesGallery />
 
